@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSTAX Photobooth</title>
+
+<link rel="stylesheet" href="styles.css">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Paaji&family=Baloo+Da+2:wght@400;600&family=Baloo&family=Segoe+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ============ SCREEN 1 ============ -->
+<div id="screen1" class="screen active fp-screen" onclick="showScreen(2)">
+    <div class="fp-overlay"></div>
+</div>
+
+<!-- ============ SCREEN 2 ============ -->
+<div id="screen2" class="screen">
+<div class="content">
+
+<div class="camera-frame-container">
+<div class="camera-frame-outer">
+<div class="camera-frame-middle">
+<div class="camera-frame-inner">
+<video id="video" autoplay playsinline></video>
+<canvas id="canvas" style="display:none;"></canvas>
+</div>
+</div>
+</div>
+</div>
+
+<h2 class="catch-moment-text">Catch the moment</h2>
+
+<div class="click-button-container">
+<button class="click-button" onclick="capturePhoto()">Click</button>
+</div>
+
+<div class="instax-frame-bottom"></div>
+</div>
+</div>
+
+<!-- ============ SCREEN 3 ============ -->
+<div id="screen3" class="screen">
+<div class="content">
+
+<div class="camera-frame-container">
+<div class="camera-frame-outer">
+<div class="camera-frame-middle">
+<div class="camera-frame-inner"></div>
+</div>
+</div>
+</div>
+
+<h2 class="printing-text">Photo is Developing</h2>
+<div class="instax-frame-bottom"></div>
+</div>
+</div>
+
+<!-- ============ SCREEN 4 ============ -->
+<div id="screen4" class="screen">
+<div class="content">
+
+<div class="camera-frame-container">
+<div class="camera-frame-outer">
+<div class="camera-frame-middle">
+<div class="camera-frame-inner">
+<img id="displayed-photo">
+</div>
+</div>
+</div>
+</div>
+
+<div class="paper-white-text">Paper white</div>
+
+<div class="message-input-container">
+<input type="text" id="message-input" class="message-input"
+placeholder="write your msg ....." maxlength="50">
+</div>
+
+<div class="message-hint">Add a message for the bottom of your polaroid</div>
+
+<div class="next-button-container">
+<button class="next-button" onclick="goToDownload()">Next</button>
+</div>
+
+<div class="instax-frame-bottom"></div>
+</div>
+</div>
+
+<!-- ============ SCREEN 5 ============ -->
+<div id="screen5" class="screen">
+<div class="content">
+
+<div class="camera-frame-container">
+<div class="camera-frame-outer">
+<div class="camera-frame-middle">
+<div class="camera-frame-inner">
+<img id="final-photo">
+</div>
+</div>
+</div>
+</div>
+
+<h2 class="your-instax-text">Your Instax</h2>
+
+<div class="qr-code-container">
+<canvas id="qr-code-canvas"></canvas>
+</div>
+
+<div class="scan-text">Scan to Download</div>
+
+<!-- NEW BUTTON -->
+<div class="again-button-container">
+<button class="again-button" onclick="resetAndRestart()">CLick More!</button>
+</div>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

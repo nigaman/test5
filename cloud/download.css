@@ -1,0 +1,54 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #E89BB5, #FDECEF);
+  font-family: 'Baloo Da 2', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.download-card {
+  width: 320px;
+  background: #FFFFFF;
+  border-radius: 28px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(203, 55, 99, 0.3);
+  animation: popIn 0.6s ease-out;
+}
+
+.download-card h1 {
+  color: #8D2446;
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.download-card p {
+  color: #AD4467;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+#photo {
+  width: 100%;
+  border-radius: 18px;
+  margin-bottom: 20px;
+  background: #F8F8F8;
+}
+
+#downloadBtn {
+  display: block;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #FBF6A3, #FFD6E3);
+  color: #CB3763;
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

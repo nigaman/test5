@@ -1,0 +1,1079 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Baloo', sans-serif;
+    background-color: #E89BB5;
+    overflow-x: hidden;
+    overflow-y: auto;
+    width: 100vw;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0;
+}
+
+.screen {
+    display: none;
+    /* Base dimensions: 1024x1366 (iPad Pro 12.9" portrait) */
+    width: 1024px;
+    height: 1366px;
+    position: relative;
+    background-color: #E89BB5;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    margin: 0 auto;
+    transform-origin: top center;
+}
+
+.screen.active {
+    display: block;
+    opacity: 1;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Screen 1: Landing Page */
+#screen1 {
+    background-color: #FFFFFF;
+    position: relative;
+    overflow: hidden;
+}
+
+.background-image {
+    position: absolute;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.bg-image-1 {
+    width: 1172px;
+    height: 1563px;
+    left: -45px;
+    top: -197px;
+    background: url('images/background-image-1.png') center center / cover no-repeat;
+}
+
+.bg-image-2 {
+    position: absolute;
+    width: 1347px;
+    height: 671px;
+    left: -132px;
+    top: 339px;
+    background: url('images/background-image-2.png') center center / cover no-repeat;
+    z-index: 1;
+}
+
+.photobooth-group {
+    position: absolute;
+    width: 606px;
+    height: 160px;
+    left: 336px;
+    top: 99px;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 0 31px;
+    animation: fadeInDown 0.8s ease-out 0.2s both;
+    z-index: 10;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.photobooth-icon {
+    width: 411px;
+    height: 89.68px;
+    background: transparent;
+    border-radius: 20px;
+    margin-right: 20px;
+}
+
+.photobooth-title {
+    font-family: 'Segoe Script', cursive;
+    font-weight: 700;
+    font-size: 59px;
+    line-height: 1.60595703125em;
+    color: #CB3763;
+    text-align: left;
+    margin: 0;
+    white-space: nowrap;
+    z-index: 11;
+    position: relative;
+}
+
+/* Polaroid Frame (Subtract shape) - White rectangle with rounded cutout */
+.polaroid-frame-container {
+    position: absolute;
+    width: 596.67px;
+    height: 792px;
+    left: 246px;
+    top: 259px;
+}
+
+.polaroid-frame {
+    width: 100%;
+    height: 100%;
+    background-color: #FFFFFF;
+    position: relative;
+    border-radius: 37px;
+    overflow: hidden;
+}
+
+/* Inner cutout area - dark maroon overlay */
+.polaroid-inner-overlay {
+    position: absolute;
+    width: 550.16px;
+    height: 601.23px;
+    left: 23.33px;
+    top: 15px;
+    background-color: #54091D;
+    opacity: 0.5;
+    border-radius: 37px;
+}
+
+/* Chaos Text Group */
+.chaos-text-group {
+    position: absolute;
+    width: 419px;
+    height: 298px;
+    left: 334.77px;
+    top: 455px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    animation: slideInUp 0.8s ease-out 0.3s both;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chaos-word {
+    display: block;
+    position: relative;
+}
+
+.chaos-word.let {
+    font-family: 'Baloo', sans-serif;
+    font-weight: 400;
+    font-size: 96px;
+    line-height: 1.5740000406901042em;
+    color: #FFFFFF;
+    width: 164.19px;
+    height: 138.48px;
+    animation: fadeInLeft 0.6s ease-out 0.4s both;
+}
+
+.chaos-word.the {
+    font-family: 'Baloo', sans-serif;
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 1.5740000009536743em;
+    color: #FFFFFF;
+    width: 111.34px;
+    height: 111.01px;
+    position: absolute;
+    left: 145.72px;
+    top: 54px;
+    animation: fadeInRight 0.6s ease-out 0.5s both;
+}
+
+.chaos-word.chaos {
+    font-family: 'Baloo', sans-serif;
+    font-weight: 400;
+    font-size: 128px;
+    line-height: 1.5740000009536743em;
+    color: #FBF6A3;
+    width: 400.36px;
+    height: 220.91px;
+    position: absolute;
+    left: 18.64px;
+    top: 61.7px;
+    animation: fadeInScale 0.7s ease-out 0.6s both;
+}
+
+.chaos-word.begin {
+    font-family: 'Baloo', sans-serif;
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 1.5740000009536743em;
+    color: #FFFFFF;
+    width: 221.55px;
+    height: 111.01px;
+    position: absolute;
+    left: 137.85px;
+    top: 186.99px;
+    animation: fadeInRight 0.6s ease-out 0.7s both;
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* Start Button – perfectly centered above Instax frame */
+.start-button-container {
+    position: absolute;
+    width: 274px;
+    height: 105.91px;
+
+    /* Instax frame reference */
+    left: 421px;                /* same as instax-frame-bottom */
+    top: 1060px;                /* slightly above instax */
+
+    /* Center button over instax */
+    transform: translateX(-46.5px);
+    /* (274px button - 181px instax) / 2 = 46.5px */
+}
+
+
+.start-button {
+    width: 274px;
+    height: 80px;
+    background-color: #FBF6A3;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    position: relative;
+    top: 13px;
+    font-family: 'Baloo Paaji', sans-serif;
+    font-weight: 400;
+    font-size: 59px;
+    line-height: 1.761000035172802em;
+    color: #CB3763;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: all 0.3s ease;
+    animation: bounceIn 0.8s ease-out 1s both;
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3) translateY(20px);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1) translateY(0);
+    }
+}
+
+.start-button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 4px 12px rgba(203, 55, 99, 0.3);
+}
+
+/* Instax Frame at Bottom */
+.instax-frame-bottom {
+    position: absolute;
+    width: 181px;
+    height: 125px;
+    left: 421px;
+    top: 1212px;
+    background: url('images/instax-frame.png') center center / contain no-repeat;
+    animation: fadeInUp 0.8s ease-out 0.8s both;
+    z-index: 4;
+}
+
+/* Screen-specific instax frame positions */
+#screen2 .instax-frame-bottom {
+    left: 421px;
+    top: 1180px;
+    z-index: 3;
+}
+
+#screen3 .instax-frame-bottom,
+#screen4 .instax-frame-bottom {
+    left: 422px;
+}
+
+/* Screen 2: Camera Capture */
+.camera-frame-container {
+    position: absolute;
+    width: 560px;
+    height: 723px;
+    left: 232px;
+    top: 156px;
+    animation: fadeInScale 0.8s ease-out 0.2s both;
+}
+
+.camera-frame-outer {
+    width: 560px;
+    height: 723px;
+    border: 6px solid #FFFFFF;
+    background-color: rgba(217, 217, 217, 0);
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.camera-frame-middle {
+    width: 472px;
+    height: 513px;
+    background-color: #090003;
+    border-radius: 20px;
+    position: absolute;
+    left: 44px;
+    top: 39px;
+}
+
+.camera-frame-inner {
+    width: 453px;
+    height: 492px;
+    border: 4px solid #FFFFFF;
+    border-radius: 20px;
+    background-color: rgba(9, 0, 3, 0);
+    position: absolute;
+    left: 9.5px;
+    top: 10.5px;
+    overflow: hidden;
+}
+
+.camera-frame-inner video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Mirror for live view */
+}
+
+.camera-frame-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #090003;
+    /* No mirror for captured photos */
+}
+
+/* Polaroid images should fit within frame */
+#displayed-photo,
+#final-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: #FFFFFF;
+    display: block;
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Ensure camera frame inner shows polaroid properly */
+#screen4 .camera-frame-inner,
+#screen5 .camera-frame-inner {
+    background-color: #FFFFFF;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+#screen4 .camera-frame-inner img,
+#screen5 .camera-frame-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background-color: transparent;
+    display: block;
+}
+
+.catch-moment-text {
+    position: absolute;
+    width: 430px;
+    height: 71px;
+    left: 297px;
+    top: 893px;
+    font-family: 'Segoe Script', cursive;
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1.60595703125em;
+    color: #8D2446;
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.click-button-container {
+    position: absolute;
+    width: 254px;
+    height: 75px;
+    left: 385px;
+    top: 975px;
+    z-index: 6;
+}
+
+.click-button {
+    width: 254px;
+    height: 72px;
+    background-color: #FFFFFF;
+    border: 3px solid rgba(251, 246, 163, 0);
+    border-radius: 20px;
+    cursor: pointer;
+    position: relative;
+    top: 0;
+    font-family: 'Baloo Da 2', sans-serif;
+    font-weight: 600;
+    font-size: 50px;
+    line-height: 1.6839999389648437em;
+    color: #F881A7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: all 0.3s ease;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.click-button:hover {
+    opacity: 0.9;
+    transform: scale(1.08);
+    box-shadow: 0 4px 16px rgba(248, 129, 167, 0.4);
+}
+
+.click-button:active {
+    transform: scale(0.95);
+}
+
+/* Screen 3: Printing */
+/* ================= SCREEN 3: PRINTING ================= */
+
+#screen3 {
+    background-color: #E89BB5;
+}
+
+#screen3 .camera-frame-container {
+    animation: fadeInScale 0.8s ease-out 0.1s both;
+}
+
+#screen3 .camera-frame-middle {
+    background-color: #E89BB5;
+}
+
+#screen3 .camera-frame-inner {
+    background-color: #E89BB5;
+}
+
+/* ===== Photo is Developing text (CENTERED BELOW CAMERA FRAME) ===== */
+.printing-text {
+    position: absolute;
+    width: 560px;  /* Match camera-frame-outer width */
+
+    /* Align with camera frame horizontally */
+    left: 232px;   /* Same as camera-frame-container */
+
+    /* Position directly below camera frame */
+    top: 895px;    /* 156px (frame top) + 723px (frame height) + 16px (spacing) */
+
+    font-family: 'Segoe Script', cursive;
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1.6em;
+    color: #8D2446;
+
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+
+/* Printing animation dots */
+.printing-text::after {
+    content: '...';
+    animation: dots 1.5s steps(4, end) infinite;
+}
+
+@keyframes dots {
+    0%, 20% {
+        content: '.';
+    }
+    40% {
+        content: '..';
+    }
+    60%, 100% {
+        content: '...';
+    }
+}
+
+/* Optional overlay (kept intact) */
+.printing-overlay {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+    display: none;
+}
+
+/* Spinner (if used later) */
+.printing-animation {
+    width: 60px;
+    height: 60px;
+    border: 4px solid #FFFFFF;
+    border-top-color: #FBF6A3;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    display: none;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* Screen 4: Message Input */
+/* ================= SCREEN 4 ADJUSTMENTS (INSTAX BELOW NEXT BUTTON) ================= */
+
+/* Move camera frame up slightly for better spacing */
+#screen4 .camera-frame-container {
+    top: 120px;  /* Moved up from 156px */
+}
+
+.paper-white-text {
+    position: absolute;
+    width: 160px;
+    height: 39px;
+    left: 432px;
+    top: 860px;  /* Adjusted to match new camera position */
+    font-family: 'Segoe Script', cursive;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.60595703125em;
+    color: #9E3A5B;
+    text-align: center;
+    animation: fadeInUp 0.6s ease-out 0.2s both;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.message-input-container {
+    position: absolute;
+    width: 406px;
+    height: 69px;
+    left: 309px;
+    top: 965px;
+    border: 3px solid #FFFFFF;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0);
+}
+
+.message-input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    padding: 0 20px;
+    font-family: 'Segoe Script', cursive;
+    font-weight: 700;
+    font-size: 36px;
+    line-height: 1.60595703125em;
+    color: #FFFFFF;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.message-input::placeholder {
+    color: #FFFFFF;
+    opacity: 0.7;
+}
+
+.message-input:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+}
+
+.message-hint {
+    position: absolute;
+    width: 400px;
+    left: 312px;
+    top: 1042px;
+    font-family: 'Baloo Da 2', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.4em;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    animation: fadeInUp 0.6s ease-out 0.6s both;
+}
+
+.next-button-container {
+    position: absolute;
+    width: 217px;
+    height: 69px;
+    left: 403px;
+    top: 1085px;
+}
+
+.next-button {
+    width: 217px;
+    height: 69px;
+    background-color: #FFFFFF;
+    border: 3px solid rgba(251, 246, 163, 0);
+    border-radius: 20px;
+    cursor: pointer;
+    position: relative;
+    font-family: 'Baloo Da 2', sans-serif;
+    font-weight: 600;
+    font-size: 50px;
+    line-height: 1.6839999389648437em;
+    color: #F881A7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: all 0.3s ease;
+    animation: fadeInUp 0.6s ease-out 0.4s both;
+}
+
+.next-button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 4px 16px rgba(248, 129, 167, 0.4);
+}
+
+.next-button:active {
+    transform: scale(0.95);
+}
+
+/* Instax frame positioned below Next button with proper spacing */
+#screen4 .instax-frame-bottom {
+    left: 422px;
+    top: 1180px;
+}
+
+/* ================= SCREEN 5: DOWNLOAD/QR CODE WITH MESSAGE VISIBILITY FIX ================= */
+
+/* Screen 5 specific camera frame positioning - moved down to show full polaroid */
+#screen5 .camera-frame-container {
+    top: 180px;
+}
+
+/* Ensure the white polaroid border is fully visible */
+#screen5 .camera-frame-outer {
+    border: 8px solid #FFFFFF;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+#screen5 .camera-frame-middle {
+    background-color: #FFFFFF !important;
+}
+
+#screen5 .camera-frame-inner {
+    background-color: #FFFFFF !important;
+    border: 6px solid #FFFFFF;
+}
+
+.your-instax-text {
+    position: absolute;
+    width: 241px;
+    height: 64px;
+    left: 391px;
+    top: 83px;
+    font-family: 'Segoe Script', cursive;
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1.60595703125em;
+    color: #8D2446;
+    text-align: center;
+    animation: fadeInDown 0.6s ease-out 0.2s both;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+/* Message display container - shows the user's message on Screen 5 */
+.message-display-container {
+    position: absolute;
+    width: 453px;
+    left: 286px;
+    top: 920px;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.message-display-text {
+    font-family: 'Segoe Script', cursive;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.4em;
+    color: #8D2446;
+    text-align: center;
+    word-wrap: break-word;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #FFFFFF;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    max-height: 120px;
+    overflow-y: auto;
+}
+
+.qr-code-container {
+    position: absolute;
+    width: 241px;
+    height: 241px;
+    left: 391px;
+    top: 1070px;
+    background: #FFFFFF;
+    border-radius: 25px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+#qr-code-canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.scan-text {
+    position: absolute;
+    width: 251px;
+    height: 53px;
+    left: 386px;
+    top: 1320px;
+    font-family: 'Baloo Da 2', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.684000015258789em;
+    color: #AD4467;
+    text-align: center;
+    animation: fadeInUp 0.6s ease-out 0.5s both;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+/* Button press animation */
+@keyframes buttonPress {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(0.95);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.start-button:active,
+.click-button:active,
+.next-button:active {
+    animation: buttonPress 0.2s ease;
+}
+
+/* Smooth camera frame transitions */
+.camera-frame-inner {
+    transition: opacity 0.5s ease;
+}
+
+/* Photo appearance animation */
+.camera-frame-inner img {
+    animation: photoAppear 0.8s ease-out both;
+}
+
+@keyframes photoAppear {
+    from {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive adjustments - Scale entire screen container */
+/* For laptops and desktops - keep original size */
+@media (min-width: 1024px) {
+    .screen {
+        transform: scale(1);
+    }
+}
+
+/* For smaller laptops and tablets in landscape */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .screen {
+        transform: scale(calc(100vw / 1024));
+        transform-origin: top center;
+    }
+    
+    body {
+        padding: 10px;
+    }
+}
+
+/* For mobile and small tablets - scale to fit width */
+@media (max-width: 767px) {
+    .screen {
+        transform: scale(calc(100vw / 1024));
+        transform-origin: top center;
+        width: 1024px;
+        height: 1366px;
+    }
+    
+    body {
+        padding: 0;
+        align-items: flex-start;
+    }
+}
+
+/* iPad Portrait - full screen */
+@media only screen 
+    and (min-device-width: 768px) 
+    and (max-device-width: 1024px) 
+    and (orientation: portrait) {
+    .screen {
+        width: 100vw;
+        height: 100vh;
+        transform: scale(1);
+        margin: 0;
+    }
+    
+    body {
+        padding: 0;
+        align-items: flex-start;
+    }
+}
+
+/* iPad Landscape - scale to fit height, allow horizontal scrolling if needed */
+@media only screen 
+    and (min-device-width: 768px) 
+    and (max-device-width: 1024px) 
+    and (orientation: landscape) {
+    .screen {
+        transform: scale(calc(100vh / 1366));
+        transform-origin: top center;
+        width: 1024px;
+        height: 1366px;
+    }
+    
+    body {
+        padding: 5px;
+        overflow-x: auto;
+    }
+}
+
+/* Very large screens - optionally scale up */
+@media (min-width: 1440px) {
+    .screen {
+        transform: scale(1.1);
+        transform-origin: top center;
+    }
+}
+
+@media (min-width: 1920px) {
+    .screen {
+        transform: scale(1.2);
+        transform-origin: top center;
+    }
+}
+
+/* Ensure scrolling works when content is taller than viewport */
+@media (max-height: 1366px) {
+    body {
+        overflow-y: auto;
+    }
+}
+
+/* ===== Screen 1 Full Background ===== */
+.fp-screen {
+    background: url('images/iPad Pro 12.9_ - 1.png') center center / cover no-repeat;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Invisible overlay to catch clicks */
+.fp-overlay {
+    position: absolute;
+    inset: 0;
+    background: transparent;
+}
+
+/* ===== Image visibility fix ===== */
+#screen4 .camera-frame-inner,
+#screen5 .camera-frame-inner {
+    background: transparent;
+    padding: 0;
+    overflow: hidden;
+}
+
+#displayed-photo,
+#final-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
+    display: block;
+}
+
+/* ===== Take Another Photo Button ===== */
+.again-button-container {
+    position: absolute;
+    top: 1180px;
+    left: 402px;
+    z-index: 10;
+}
+
+.again-button {
+    width: 260px;
+    height: 70px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    border: none;
+    font-family: 'Baloo Da 2', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    color: #CB3763;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.again-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+}
+
+/* ===== QR CODE RENDER FIX ===== */
+#qr-code-canvas {
+    width: 220px;
+    height: 220px;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+}
+
+/* ===== FIX BLACK BARS ON POLAROID (SCREEN 4 & 5) ===== */
+
+/* Remove black background behind polaroid */
+#screen4 .camera-frame-middle,
+#screen5 .camera-frame-middle {
+    background-color: #FFFFFF !important;
+}
+
+/* Remove padding that exposes background */
+#screen4 .camera-frame-inner,
+#screen5 .camera-frame-inner {
+    padding: 0 !important;
+    background-color: #FFFFFF !important;
+}
+
+/* Make polaroid image fill perfectly */
+#screen4 #displayed-photo,
+#screen5 #final-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background-color: #FFFFFF;
+}
+
+/* ================= SCREEN 5 BUTTON SPACING + SIZE FIX ================= */
+
+#screen5 .again-button {
+    width: 200px;
+    height: 54px;
+    font-size: 20px;
+    border-radius: 16px;
+}
+
+/* Push button downward for cleaner spacing from QR */
+#screen5 .again-button-container {
+    top: 1235px;
+    left: 412px;
+}

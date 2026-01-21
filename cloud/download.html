@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Your Photo is Ready</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <style>
+        /* ===== BASIC RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #f2f2f2;
+            font-family: 'Baloo Da 2', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== PHOTObooth CARD ===== */
+        .booth-card {
+            width: 320px;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .booth-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .booth-subtitle {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 14px;
+        }
+
+        /* ===== PHOTO PREVIEW ===== */
+        #photo {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            background: #eaeaea;
+        }
+
+        /* ===== DOWNLOAD BUTTON ===== */
+        #downloadBtn {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            background: #000000;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        #downloadBtn:active {
+            transform: scale(0.97);
+        }
+
+        /* ===== MOBILE HINT ===== */
+        .hint {
+            margin-top: 10px;
+            font-size: 13px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="booth-card">
+        <div class="booth-title">Photo Ready</div>
+        <div class="booth-subtitle" id="hintText">
+            Tap the button to download
+        </div>
+
+        <img id="photo" alt="Your photo" />
+
+        <!-- IMPORTANT: BUTTON, NOT LINK -->
+        <button id="downloadBtn">Download Photo</button>
+
+        <div class="hint">Photobooth • No login • No ads</div>
+    </div>
+
+    <script src="download.js"></script>
+</body>
+</html>
